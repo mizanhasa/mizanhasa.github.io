@@ -4,473 +4,422 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="ميزان للمياه: فحص وتدقيق المياه للبيوت والمزارع في الأحساء وبقيق.">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="theme-color" content="#0A5CA8">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>ميزان للمياه</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
-/* Concept: a water-meter dial as the visual anchor; deep teal ink, brass accent, ruled "meter reading" details. */
+/* App-style layout: blue header, large rounded cards, quick-action tiles, bottom tab bar. */
 :root{
-  --bg:#F4F7F6; --surface:#FFFFFF; --ink:#0E2A2F; --muted:#4A6568; --line:#D3DFDD;
-  --primary:#0F5B66; --primary-ink:#FFFFFF; --accent:#A4561A; --tint:#E3EFED; --warn:#8A4B12;
+  --bg:#F2F6FA; --surface:#FFFFFF; --ink:#0F2A43; --muted:#566B80; --line:#DCE6EF;
+  --primary:#0A5CA8; --primary-ink:#FFFFFF; --accent:#0B7F92; --tint:#E6F1FA;
+  --danger:#B3321F; --danger-ink:#FFFFFF; --wa:#1A7F4B;
+  --hero1:#0A4C8C; --hero2:#0B7F92;
   --font-display:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
   --font-body:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+  --shadow:0 2px 10px rgba(15,42,67,.07);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0B1A1D; --surface:#112529; --ink:#E6F0EE; --muted:#9DB5B3; --line:#234045;
-    --primary:#4FB3BF; --primary-ink:#06161A; --accent:#E39A52; --tint:#153237; --warn:#E39A52;
+    --bg:#0A1827; --surface:#10253A; --ink:#E7F0F8; --muted:#9DB3C7; --line:#223C55;
+    --primary:#5AAEF0; --primary-ink:#06182A; --accent:#4CC9DC; --tint:#14304A;
+    --danger:#FF8A78; --danger-ink:#2A0A05; --wa:#4FCB8A; --shadow:none;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B1A1D; --surface:#112529; --ink:#E6F0EE; --muted:#9DB5B3; --line:#234045;
-  --primary:#4FB3BF; --primary-ink:#06161A; --accent:#E39A52; --tint:#153237; --warn:#E39A52;
+  --bg:#0A1827; --surface:#10253A; --ink:#E7F0F8; --muted:#9DB3C7; --line:#223C55;
+  --primary:#5AAEF0; --primary-ink:#06182A; --accent:#4CC9DC; --tint:#14304A;
+  --danger:#FF8A78; --danger-ink:#2A0A05; --wa:#4FCB8A; --shadow:none;
   color-scheme:dark;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{
-  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;
-  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:var(--font-display);line-height:1.35;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:var(--primary)}
-.wrap{max-width:1120px;margin-inline:auto}
+.wrap{max-width:960px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .num{font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
-.bar{display:flex;align-items:center;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none}
 .brand svg{width:34px;height:34px;flex:none}
-nav.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;min-width:0;scrollbar-width:none}
-nav.links::-webkit-scrollbar{display:none}
-nav.links a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;font-size:.95rem}
-nav.links a:hover{background:var(--tint);color:var(--ink)}
+.callbtn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;min-height:44px}
+.callbtn svg{width:18px;height:18px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:56px 48px}
-.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:2px 12px;margin-bottom:18px}
-.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;color:var(--primary)}
-.hero p.lead{margin-top:18px;font-size:1.12rem;color:var(--muted);max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;border-radius:10px;padding:12px 22px;border:1.5px solid var(--primary);background:var(--primary);color:var(--primary-ink);text-decoration:none;cursor:pointer;min-height:48px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding-block:8px 64px}
+.hero .eyebrow{display:inline-block;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 14px;margin-bottom:14px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:700}
+.hero p.lead{margin-top:12px;color:rgba(255,255,255,.92);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;border-radius:14px;padding:12px 22px;border:1.5px solid var(--primary);background:var(--primary);color:var(--primary-ink);text-decoration:none;cursor:pointer;min-height:50px}
 .btn.ghost{background:transparent;color:var(--primary)}
-.btn:hover{filter:brightness(1.08)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;padding:0;list-style:none;color:var(--muted);font-size:.95rem}
-.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-inline-end:8px}
-.dial{width:100%;max-width:380px;justify-self:center}
-.dial svg{width:100%;height:auto;display:block}
-.dial figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);text-align:center}
-@keyframes spin{to{transform:rotate(360deg)}}
-.star{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
-@media (prefers-reduced-motion:reduce){.star{animation:none}html{scroll-behavior:auto}}
+.btn.block{width:100%}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.hero .btn{background:#fff;border-color:#fff;color:#0A4C8C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn:active{transform:scale(.98)}
+
+/* quick tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-40px;position:relative;z-index:2}
+.tile{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;text-align:center;min-height:92px;justify-content:center}
+.tile .ic{width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--primary);display:grid;place-items:center}
+.tile .ic svg{width:24px;height:24px}
+.tile.go .ic{background:var(--wa);color:#fff}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* sections */
-section{padding-block:56px;border-top:1px solid var(--line)}
-.sec-head{max-width:40em;margin-bottom:30px}
-.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700}
-.sec-head p{margin-top:10px;color:var(--muted)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
-.card h3{font-size:1.1rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.97rem}
-.card .tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.03em}
-.card svg{width:30px;height:30px;color:var(--primary);margin-bottom:12px}
+section{padding-block:34px 6px}
+.sec-head{margin-bottom:16px}
+.sec-head h2{font-size:clamp(1.3rem,3.4vw,1.8rem);font-weight:700}
+.sec-head p{margin-top:6px;color:var(--muted)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .ic{width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--primary);display:grid;place-items:center;margin-bottom:12px}
+.card .ic svg{width:24px;height:24px}
 
-/* signs */
-.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
-.signs li{padding:14px 0;border-bottom:1px dashed var(--line);display:flex;gap:12px}
-.signs b{font-family:var(--font-display);color:var(--primary);min-width:1.4em}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin:0;padding:0;list-style:none}
-.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--primary);font-family:var(--font-display);font-weight:700;margin-bottom:12px}
-.steps h3{font-size:1.05rem;margin-bottom:6px}
-.steps p{font-size:.95rem;color:var(--muted)}
+.signs{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.signs li{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.signs li:last-child{border-bottom:0}
+.signs li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:9px}
 
 /* pricing */
-.tabs{display:inline-flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
-.tabs button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted);padding:10px 20px;border-radius:9px;cursor:pointer;min-height:44px}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{text-align:start;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--font-display);font-weight:600;font-size:.9rem;color:var(--muted);background:var(--tint)}
-tr:last-child td{border-bottom:0}
-td.price{font-family:var(--font-display);font-weight:600;white-space:nowrap}
+.tabs{display:flex;background:var(--tint);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{flex:1;font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:11px;cursor:pointer;min-height:46px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--primary);box-shadow:var(--shadow)}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.tier .t{font-weight:600}
+.tier small{display:block;color:var(--muted);font-size:.85rem}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pp div{background:var(--tint);border-radius:12px;padding:8px 12px;font-size:.85rem;color:var(--muted)}
+.pp b{display:block;font-family:var(--font-display);font-size:1.15rem;color:var(--ink)}
 .note{margin-top:12px;font-size:.9rem;color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .addons{list-style:none;margin:0;padding:0}
 .addons li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .addons li:last-child{border-bottom:0}
 .addons span:last-child{font-family:var(--font-display);font-weight:600;white-space:nowrap}
+.stack{display:grid;gap:12px;margin-top:16px}
 
-/* calculator */
-.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+/* forms */
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .field>label,.field>legend{font-weight:600;font-size:.95rem;padding:0}
 fieldset.field{border:0;margin:0 0 16px;padding:0;min-width:0}
-input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px;width:100%}
-textarea{min-height:110px;resize:vertical}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{position:relative}
-.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.seg span{display:inline-block;padding:10px 16px;border:1.5px solid var(--line);border-radius:10px;font-weight:500;background:var(--bg)}
-.seg input:checked+span{border-color:var(--primary);background:var(--tint);color:var(--ink);font-weight:600}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px}
+.seg label{position:relative;flex:1}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.seg span{display:block;text-align:center;padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;background:var(--bg);min-height:48px}
+.seg input:checked+span{border-color:var(--primary);background:var(--tint);color:var(--primary);font-weight:600}
 .seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-.chk{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.chk input{width:20px;height:20px;accent-color:var(--primary)}
-.result{background:var(--primary);color:var(--primary-ink);border-radius:14px;padding:24px;align-self:start}
-.result .lbl{font-size:.9rem;opacity:.85}
-.result .total{font-family:var(--font-display);font-weight:700;font-size:2.4rem;line-height:1.2;margin:4px 0 12px}
-.result ul{list-style:none;margin:0 0 14px;padding:0;font-size:.95rem}
-.result li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.25)}
-.result .small{font-size:.85rem;opacity:.9}
+.chk{display:flex;align-items:center;gap:10px;margin-bottom:6px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--primary)}
+
+/* calculator */
+.calc{display:grid;gap:14px}
+.result{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:18px;padding:20px}
+.result .lbl{font-size:.9rem;opacity:.9}
+.result .total{font-family:var(--font-display);font-weight:700;font-size:2.3rem;line-height:1.2;margin:2px 0 10px}
+.result ul{list-style:none;margin:0 0 12px;padding:0;font-size:.95rem}
+.result li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.result .small{font-size:.85rem;opacity:.95}
+.result .btn{background:#fff;border-color:#fff;color:#0A4C8C;margin-top:14px}
+@media (min-width:860px){.calc{grid-template-columns:1.1fr .9fr}.result{align-self:start;position:sticky;top:76px}}
 
 /* sample report */
-.report{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px;max-width:720px;position:relative}
-.report .stamp{position:absolute;inset-inline-end:18px;top:18px;font-size:.78rem;font-weight:600;color:var(--warn);border:1.5px solid currentColor;padding:2px 10px;border-radius:4px;transform:rotate(-3deg)}
-.report h3{font-size:1.1rem;margin-bottom:14px}
-.report dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 16px}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;box-shadow:var(--shadow)}
+.report .stamp{display:inline-block;font-size:.78rem;font-weight:600;color:var(--muted);border:1.5px solid currentColor;padding:1px 10px;border-radius:999px;margin-bottom:10px}
+.report h3{font-size:1.05rem;margin-bottom:12px}
+.report dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px;font-size:.95rem}
 .report dt{color:var(--muted)}
 .report dd{margin:0;font-weight:500}
-.sev{display:inline-block;font-size:.8rem;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--tint)}
-.sev.hi{background:var(--accent);color:var(--surface)}
+.pt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.pt small{display:block;color:var(--muted)}
+.sev{flex:none;font-size:.8rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--tint);color:var(--primary)}
+.sev.hi{background:var(--danger);color:var(--danger-ink)}
 
 /* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:50px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--primary);line-height:1}
+summary::after{content:"+";font-size:1.5rem;color:var(--primary);line-height:1}
 details[open] summary::after{content:"−"}
-details p{padding-bottom:16px;color:var(--muted)}
+details p{padding-bottom:14px;color:var(--muted)}
 
 /* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
-.phone{font-family:var(--font-display);font-weight:700;font-size:1.6rem;direction:ltr;text-align:start;user-select:all}
+.phone{font-family:var(--font-display);font-weight:700;font-size:1.5rem;direction:ltr;text-align:start;user-select:all}
 .out{margin-top:14px;display:none}
 .out.on{display:block}
 .toast{font-size:.9rem;color:var(--primary);margin-top:8px;min-height:1.4em}
-footer{border-top:1px solid var(--line);padding-block:30px 40px;color:var(--muted);font-size:.9rem}
+footer{padding-block:28px 12px;color:var(--muted);font-size:.88rem}
 footer p+p{margin-top:8px}
 
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-block:36px 32px}
-  .dial{max-width:300px;order:-1}
-  .grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .calc,.contact,.two{grid-template-columns:1fr}
+/* bottom tab bar */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(15,42,67,.08)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:600;padding:6px 4px;border-radius:12px;min-height:54px;justify-content:center}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a.on{color:var(--primary);background:var(--tint)}
+.tabbar a.book{color:var(--primary-ink);background:var(--primary)}
+@media (min-width:860px){
+  .tabbar{inset-inline:auto;left:50%;transform:translateX(-50%);bottom:16px;width:520px;border:1px solid var(--line);border-radius:22px}
+  body{padding-bottom:110px}
 }
-@media (max-width:560px){
-  .grid,.steps,.signs{grid-template-columns:1fr}
-  .bar{gap:10px}
-  section{padding-block:40px}
-}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
 </style>
-
-
 </head>
 <body>
 <div id="app" dir="rtl" lang="ar">
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="ميزان للمياه">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 9c4 5.5 6.5 8.6 6.5 12a6.5 6.5 0 0 1-13 0c0-3.400 2.500-6.500 6.500-12z" fill="var(--primary)"/><path d="M20 20l6-5" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 9c4 5.5 6.5 8.6 6.5 12a6.5 6.5 0 0 1-13 0c0-3.4 2.5-6.5 6.5-12z" fill="#fff"/><path d="M20 20l6-5" stroke="#0B7F92" stroke-width="2.5" stroke-linecap="round"/></svg>
       ميزان للمياه
     </a>
-    <nav class="links" aria-label="أقسام الموقع">
-      <a href="#services">الخدمات</a>
-      <a href="#how">كيف نعمل</a>
-      <a href="#prices">الأسعار</a>
-      <a href="#calc">حاسبة السعر</a>
-      <a href="#pay">الدفع</a>
-      <a href="#faq">أسئلة</a>
-      <a href="#contact">احجز</a>
-    </nav>
+    <a class="callbtn" href="tel:0536199201" aria-label="اتصل بنا">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      اتصال
+    </a>
   </div>
 </header>
 
-<main id="top" class="wrap">
-  <div class="hero">
-    <div>
+<main id="top">
+  <div class="hero" id="heroSec">
+    <div class="wrap">
       <span class="eyebrow">الأحساء وبقيق</span>
-      <h1>فاتورة المياه ارتفعت؟ نكشف <em>أين يضيع الماء</em> ونكتب لك بالريال كم توفر.</h1>
-      <p class="lead">فحص ميداني لشبكة المياه الداخلية في البيوت والفلل والمزارع والاستراحات: عداد، خزانات، مضخة، خطوط ري، وتحليل لآخر فواتيرك، ثم تقرير مكتوب تقدر تتابع عليه.</p>
+      <h1>فاتورة المياه ارتفعت؟ نكشف أين يضيع الماء ونكتب لك بالريال كم توفر.</h1>
+      <p class="lead">فحص ميداني للبيوت والفلل والمزارع والاستراحات، وتقرير مكتوب في نفس اليوم.</p>
       <div class="cta">
         <a class="btn" href="#contact">احجز فحصاً</a>
-        <a class="btn ghost" href="#calc">احسب السعر لمساحتك</a>
+        <a class="btn ghost" href="#calc">احسب السعر</a>
       </div>
-      <ul class="facts">
-        <li>تقرير مكتوب في نفس اليوم</li>
-        <li>السعر حسب المساحة</li>
-        <li>زيارات بعد العصر ونهاية الأسبوع</li>
-      </ul>
     </div>
-    <figure class="dial" style="margin:0">
-      <svg viewBox="0 0 320 320" role="img" aria-label="رسم لعداد مياه ذي مؤشر دوّار صغير">
-        <circle cx="160" cy="160" r="150" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
-        <circle cx="160" cy="160" r="136" fill="none" stroke="var(--primary)" stroke-width="6"/>
-        <g stroke="var(--muted)" stroke-width="2" stroke-linecap="round" id="ticks"></g>
-        <rect x="88" y="104" width="144" height="42" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
-        <g font-family="Readex Pro, sans-serif" font-weight="600" font-size="28" fill="var(--ink)" text-anchor="middle">
-          <text x="106" y="136">0</text><text x="124" y="136">0</text><text x="142" y="136">4</text><text x="160" y="136">7</text><text x="178" y="136">2</text>
-        </g>
-        <rect x="190" y="104" width="42" height="42" rx="6" fill="var(--accent)"/>
-        <text x="211" y="134" font-family="Readex Pro, sans-serif" font-weight="600" font-size="26" fill="var(--surface)" text-anchor="middle">1</text>
-        <text x="160" y="178" font-family="Readex Pro, sans-serif" font-size="14" fill="var(--muted)" text-anchor="middle">م³</text>
-        <g transform="translate(160 226)">
-          <circle r="28" fill="none" stroke="var(--line)" stroke-width="2"/>
-          <path class="star" d="M0-18L5-6 18-6 8 3 12 16 0 8-12 16-8 3-18-6-5-6z" fill="var(--accent)"/>
-        </g>
-        <path d="M160 70l-4-22h8z" fill="var(--ink)"/>
-      </svg>
-      <figcaption>النجمة الصغيرة تدور مع أبسط تدفق. لو دارت والصنابير مقفلة، عندك تسرب.</figcaption>
-    </figure>
   </div>
 
-  <section id="services">
-    <div class="sec-head">
-      <h2>وش نفحص بالضبط</h2>
-      <p>الفحص يمشي من العداد إلى آخر نقطة استهلاك، وكل نقطة تتصور وتدخل التقرير.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/><path d="M13 27v-8h6v8"/></svg>
-        <h3>البيوت والفلل</h3>
-        <p>اختبار إغلاق المستهلكين، عزل الشبكة الداخلية، السيفونات بالملوّن الغذائي، الصنابير والخلاطات، سخان المياه، وكشف التسرب الخفي تحت الأرضيات.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 27V12"/><path d="M16 16c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M16 20c5 0 8-3 8-8-5 0-8 3-8 8z"/><path d="M5 27h22"/></svg>
-        <h3>المزارع وخطوط الري</h3>
-        <p>قراءة العداد قبل وبعد دورة ري كاملة، ضغط بداية الخط ونهايته، التنقيط والفقاعات، الفلاتر والمضخة، ومراجعة المؤقت وجدولة التشغيل.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 26V6"/><path d="M5 26h22"/><path d="M9 20l5-6 4 3 7-9"/></svg>
-        <h3>تحليل الفواتير</h3>
-        <p>نراجع آخر 6 إلى 12 فاتورة، ونحدد متى ارتفع الاستهلاك، ونقارنه بعدد الأفراد والاستخدام الفعلي.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="8" width="20" height="18" rx="2"/><path d="M6 14h20"/><path d="M12 4v4M20 4v4"/></svg>
-        <h3>الخزانات والمضخات</h3>
-        <p>عوامة الخزان العلوي والأرضي، الفائض، صمامات عدم الرجوع، مفتاح الضغط، وعدد مرات تشغيل المضخة بدون استهلاك.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6a6 6 0 0 0-7 8L5 22l5 5 8-8a6 6 0 0 0 8-7l-4 4-4-1-1-4z"/></svg>
-        <h3>تنسيق الإصلاح</h3>
-        <p>إذا طلعت مشكلة نحوّلك لسباك موثوق بالأحساء أو بقيق، والعمل والمواد تُسعَّر بشكل منفصل. أي عمولة تنسيق نذكرها لك بوضوح.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
-        <h3>متابعة سنوية</h3>
-        <p>زيارتان في السنة، كل ست شهور، ومراجعة الفواتير كل ربع سنة عن بُعد. يكشف أي ارتفاع قبل ما يكبر.</p>
-      </article>
-    </div>
-  </section>
+  <div class="wrap">
+    <nav class="tiles" aria-label="اختصارات">
+      <a class="tile" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>احجز فحص</a>
+      <a class="tile" href="#calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg></span>احسب السعر</a>
+      <a class="tile" href="#prices"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.500" cy="8.500" r="1"/></svg></span>الأسعار</a>
+      <a class="tile" href="#services"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>وش نفحص</a>
+      <a class="tile" href="#pay"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>طرق الدفع</a>
+      <a class="tile go" href="https://wa.me/966536199201" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8 19z"/></svg></span>واتساب</a>
+    </nav>
 
-  <section>
-    <div class="sec-head">
-      <h2>علامات تقول لك افحص مياهك</h2>
-    </div>
-    <ul class="signs">
-      <li><b>•</b><span>فاتورة ارتفعت بدون سبب واضح: ضيوف، مسبح، أو ري جديد.</span></li>
-      <li><b>•</b><span>العداد يتحرك أو النجمة تدور والصنابير كلها مقفلة.</span></li>
-      <li><b>•</b><span>المضخة تشتغل وتوقف بدون ما أحد يستخدم الماء.</span></li>
-      <li><b>•</b><span>رطوبة في الجدار، أو بلاط مرتفع، أو أرضية دافئة.</span></li>
-      <li><b>•</b><span>بقعة خضراء زائدة أو أرض غارقة في المزرعة أو الحوش.</span></li>
-      <li><b>•</b><span>سيفون يسمع منه صوت ماء مستمر.</span></li>
-    </ul>
-  </section>
-
-  <section id="how">
-    <div class="sec-head">
-      <h2>كيف تمشي الخدمة</h2>
-    </div>
-    <ol class="steps">
-      <li><h3>تحجز وترسل الفواتير</h3><p>تتواصل واتساب، وترسل صورة آخر الفواتير وصورة العداد، ونحدد موعداً يناسبك.</p></li>
-      <li><h3>نزورك ونفحص</h3><p>من ساعة إلى أربع ساعات للبيوت، ومن ثلاث ساعات ليوم كامل للمزارع حسب المساحة.</p></li>
-      <li><h3>تستلم التقرير</h3><p>PDF من صفحتين: نقاط الهدر بالصور، الخطورة، الإصلاح المقترح، والتوفير المتوقع بالريال.</p></li>
-      <li><h3>نتابع معك</h3><p>بعد الإصلاح نراجع فاتورتك التالية ونتأكد أن الاستهلاك رجع لوضعه.</p></li>
-    </ol>
-  </section>
-
-  <section id="prices">
-    <div class="sec-head">
-      <h2>الأسعار حسب المساحة</h2>
-      <p>الأسعار بالريال لزيارة واحدة. الباقة الموسّعة تضيف تحليل 12 فاتورة بالرسم البياني وتقريراً أوسع. المعاينة النهائية تحدد السعر في الحالات الخاصة.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="نوع الموقع">
-      <button role="tab" id="tab-house" aria-selected="true" aria-controls="panel" data-kind="house">البيوت والفلل</button>
-      <button role="tab" id="tab-farm" aria-selected="false" aria-controls="panel" data-kind="farm">المزارع</button>
-    </div>
-    <div id="panel" role="tabpanel" aria-labelledby="tab-house">
-      <div class="tscroll"><table>
-        <thead><tr><th id="th-area">المساحة</th><th>الوقت التقريبي</th><th>الباقة الأساسية</th><th id="th-ext">الباقة الموسّعة</th></tr></thead>
-        <tbody id="ptable"></tbody>
-      </table></div>
-    </div>
-    <div class="two">
-      <div class="card">
-        <h3>إضافات</h3>
-        <ul class="addons">
-          <li><span>فحص الخزان العلوي والأرضي والعوامات</span><span class="num">100</span></li>
-          <li><span>فحص المضخة وضغط الشبكة</span><span class="num">150</span></li>
-          <li><span>زيارة مستعجلة خلال 24 ساعة</span><span class="num">100</span></li>
-          <li><span>التنقل خارج الأحساء وبقيق (أكثر من 40 كم)</span><span>5 ريال للكيلو</span></li>
-        </ul>
+    <section id="services">
+      <div class="sec-head">
+        <h2>وش نفحص بالضبط</h2>
+        <p>الفحص يمشي من العداد إلى آخر نقطة استهلاك، وكل نقطة تتصور وتدخل التقرير.</p>
       </div>
-      <div class="card">
-        <h3>باقة المتابعة السنوية</h3>
-        <p>زيارتان في السنة مع مراجعة الفواتير كل ربع سنة. السعر <b class="num">1.6</b> أضعاف سعر الفحص الأساسي لمساحتك، يعني توفر نحو 20% مقارنة بزيارتين منفصلتين.</p>
-        <p style="margin-top:10px" class="num">مثال: فيلا 300 م² = 400 × 1.6 = 640 ريال في السنة.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z"/><path d="M13 27v-8h6v8"/></svg></span>
+          <h3>البيوت والفلل</h3>
+          <p>اختبار إغلاق المستهلكين، السيفونات، الصنابير، سخان المياه، وكشف التسرب الخفي.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 27V12"/><path d="M16 16c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M16 20c5 0 8-3 8-8-5 0-8 3-8 8z"/><path d="M5 27h22"/></svg></span>
+          <h3>المزارع وخطوط الري</h3>
+          <p>قراءة العداد قبل وبعد الري، ضغط الخطوط، التنقيط، الفلاتر والمضخة والمؤقت.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 26V6"/><path d="M5 26h22"/><path d="M9 20l5-6 4 3 7-9"/></svg></span>
+          <h3>تحليل الفواتير</h3>
+          <p>نراجع آخر 6 إلى 12 فاتورة ونحدد متى ارتفع الاستهلاك ولماذا.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="8" width="20" height="18" rx="2"/><path d="M6 14h20"/><path d="M12 4v4M20 4v4"/></svg></span>
+          <h3>الخزانات والمضخات</h3>
+          <p>العوامات، الفائض، صمامات عدم الرجوع، مفتاح الضغط، وتشغيل المضخة بدون استهلاك.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6a6 6 0 0 0-7 8L5 22l5 5 8-8a6 6 0 0 0 8-7l-4 4-4-1-1-4z"/></svg></span>
+          <h3>تنسيق الإصلاح</h3>
+          <p>نحوّلك لسباك موثوق في الأحساء أو بقيق. العمل والمواد تُسعَّر بشكل منفصل، وأي عمولة تنسيق نذكرها لك بوضوح.</p>
+        </article>
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg></span>
+          <h3>متابعة سنوية</h3>
+          <p>زيارتان في السنة، ومراجعة الفواتير كل ربع سنة عن بُعد.</p>
+        </article>
       </div>
-    </div>
-    <p class="note">التوفير المذكور في تقاريرنا تقدير مبني على ما شوهد وقت الفحص وليس ضماناً. الإصلاح والمواد لا تدخل في سعر الفحص.</p>
-  </section>
+    </section>
 
-  <section id="calc">
-    <div class="sec-head">
-      <h2>احسب سعر فحصك</h2>
-      <p>اختر نوع الموقع والمساحة، والحاسبة تعطيك السعر التقريبي مباشرة.</p>
-    </div>
-    <div class="calc">
-      <form class="card" id="calcForm" onsubmit="return false">
-        <fieldset class="field">
-          <legend>نوع الموقع</legend>
-          <div class="seg">
-            <label><input type="radio" name="kind" value="house" checked><span>بيت أو فيلا</span></label>
-            <label><input type="radio" name="kind" value="farm"><span>مزرعة</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="area" id="areaLabel">مساحة البناء (م²)</label>
-          <input type="number" id="area" min="30" max="500000" step="10" value="300" inputmode="numeric">
+    <section>
+      <div class="sec-head"><h2>علامات تقول لك افحص مياهك</h2></div>
+      <ul class="signs">
+        <li><span>فاتورة ارتفعت بدون سبب واضح: ضيوف، مسبح، أو ري جديد.</span></li>
+        <li><span>العداد يتحرك والصنابير كلها مقفلة.</span></li>
+        <li><span>المضخة تشتغل وتوقف بدون ما أحد يستخدم الماء.</span></li>
+        <li><span>رطوبة في الجدار، أو بلاط مرتفع، أو أرضية دافئة.</span></li>
+        <li><span>بقعة خضراء زائدة أو أرض غارقة في المزرعة أو الحوش.</span></li>
+        <li><span>سيفون يسمع منه صوت ماء مستمر.</span></li>
+      </ul>
+    </section>
+
+    <section id="prices">
+      <div class="sec-head">
+        <h2>الأسعار حسب المساحة</h2>
+        <p>بالريال لزيارة واحدة. الموسّعة تضيف تحليل 12 فاتورة بالرسم البياني وتقريراً أوسع. الحالات الخاصة يحدد سعرها بعد المعاينة.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="نوع الموقع">
+        <button role="tab" id="tab-house" aria-selected="true" aria-controls="panel" data-kind="house">البيوت والفلل</button>
+        <button role="tab" id="tab-farm" aria-selected="false" aria-controls="panel" data-kind="farm">المزارع</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="tab-house"></div>
+      <div class="stack">
+        <div class="card">
+          <h3>إضافات</h3>
+          <ul class="addons">
+            <li><span>فحص الخزان العلوي والأرضي والعوامات</span><span class="num">100</span></li>
+            <li><span>فحص المضخة وضغط الشبكة</span><span class="num">150</span></li>
+            <li><span>زيارة مستعجلة خلال 24 ساعة</span><span class="num">100</span></li>
+            <li><span>التنقل خارج الأحساء وبقيق (أكثر من 40 كم)</span><span>5 ريال للكيلو</span></li>
+          </ul>
         </div>
-        <fieldset class="field">
-          <legend>الباقة</legend>
-          <div class="seg">
-            <label><input type="radio" name="pkg" value="basic" checked><span>أساسية</span></label>
-            <label><input type="radio" name="pkg" value="ext"><span>موسّعة</span></label>
+        <div class="card">
+          <h3>باقة المتابعة السنوية</h3>
+          <p>زيارتان في السنة مع مراجعة الفواتير كل ربع سنة. السعر <b class="num">1.6</b> أضعاف سعر الفحص الأساسي لمساحتك، يعني توفر نحو 20% مقارنة بزيارتين منفصلتين.</p>
+          <p style="margin-top:8px" class="num">مثال: فيلا 300 م² = 400 × 1.6 = 640 ريال في السنة.</p>
+        </div>
+      </div>
+      <p class="note">التوفير المذكور في تقاريرنا تقدير مبني على ما شوهد وقت الفحص وليس ضماناً. الإصلاح والمواد لا تدخل في سعر الفحص.</p>
+    </section>
+
+    <section id="calc">
+      <div class="sec-head">
+        <h2>احسب سعر فحصك</h2>
+        <p>اختر النوع والمساحة، والسعر يظهر مباشرة.</p>
+      </div>
+      <div class="calc">
+        <form class="card" id="calcForm" onsubmit="return false">
+          <fieldset class="field">
+            <legend>نوع الموقع</legend>
+            <div class="seg">
+              <label><input type="radio" name="kind" value="house" checked><span>بيت أو فيلا</span></label>
+              <label><input type="radio" name="kind" value="farm"><span>مزرعة</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="area" id="areaLabel">مساحة البناء (م²)</label>
+            <input type="number" id="area" min="30" max="500000" step="10" value="300" inputmode="numeric">
           </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>إضافات</legend>
-          <label class="chk"><input type="checkbox" id="a-tank"> فحص الخزانات والعوامات (+100)</label>
-          <label class="chk"><input type="checkbox" id="a-pump"> فحص المضخة والضغط (+150)</label>
-          <label class="chk"><input type="checkbox" id="a-urgent"> زيارة مستعجلة خلال 24 ساعة (+100)</label>
-        </fieldset>
-        <label class="chk"><input type="checkbox" id="annual"> أبي باقة المتابعة السنوية (زيارتان)</label>
-      </form>
-      <aside class="result" aria-live="polite">
-        <div class="lbl">السعر التقريبي</div>
-        <div class="total num" id="total">—</div>
-        <ul id="lines"></ul>
-        <p class="small" id="calcNote"></p>
-        <a class="btn" style="background:var(--primary-ink);color:var(--primary);border-color:var(--primary-ink);margin-top:14px" href="#contact">احجز بهذا الاختيار</a>
-      </aside>
-    </div>
-  </section>
+          <fieldset class="field">
+            <legend>الباقة</legend>
+            <div class="seg">
+              <label><input type="radio" name="pkg" value="basic" checked><span>أساسية</span></label>
+              <label><input type="radio" name="pkg" value="ext"><span>موسّعة</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>إضافات</legend>
+            <label class="chk"><input type="checkbox" id="a-tank"> فحص الخزانات والعوامات (+100)</label>
+            <label class="chk"><input type="checkbox" id="a-pump"> فحص المضخة والضغط (+150)</label>
+            <label class="chk"><input type="checkbox" id="a-urgent"> زيارة مستعجلة خلال 24 ساعة (+100)</label>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="annual"> أبي باقة المتابعة السنوية (زيارتان)</label>
+        </form>
+        <aside class="result" aria-live="polite">
+          <div class="lbl">السعر التقريبي</div>
+          <div class="total num" id="total">—</div>
+          <ul id="lines"></ul>
+          <p class="small" id="calcNote"></p>
+          <a class="btn block" id="bookFromCalc" href="#contact">احجز بهذا الاختيار</a>
+        </aside>
+      </div>
+    </section>
 
-  <section>
-    <div class="sec-head">
-      <h2>شكل التقرير</h2>
-      <p>تستلم تقريراً من صفحتين يقدر أي شخص يفهمه، وتقدر تعطيه للسباك مباشرة.</p>
-    </div>
-    <div class="report">
-      <span class="stamp">نموذج توضيحي</span>
-      <h3>تقرير فحص مياه، أرقام افتراضية</h3>
-      <dl>
-        <dt>الموقع</dt><dd>فيلا 300 م²، الأحساء</dd>
-        <dt>اختبار إغلاق المستهلكين</dt><dd>العداد يتحرك: تسرب مؤكد</dd>
-        <dt>نقاط الهدر</dt><dd class="num">2</dd>
-        <dt>التوفير الشهري المتوقع</dt><dd class="num">135 ريال (30 م³ × 4.5 ريال)</dd>
-      </dl>
-      <div class="tscroll"><table style="min-width:520px">
-        <thead><tr><th>النقطة</th><th>الخطورة</th><th>الإصلاح المقترح</th></tr></thead>
-        <tbody>
-          <tr><td>سيفون الحمام الرئيسي</td><td><span class="sev hi">عالية</span></td><td>تغيير عوامة الخزان</td></tr>
-          <tr><td>عوامة الخزان العلوي</td><td><span class="sev">متوسطة</span></td><td>ضبط أو استبدال العوامة</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">الأرقام في هذا النموذج للتوضيح فقط، ولا تعود لعميل حقيقي.</p>
-    </div>
-  </section>
+    <section>
+      <div class="sec-head">
+        <h2>شكل التقرير</h2>
+        <p>تقرير من صفحتين يفهمه أي شخص، وتقدر تعطيه للسباك مباشرة.</p>
+      </div>
+      <div class="report">
+        <span class="stamp">نموذج توضيحي</span>
+        <h3>تقرير فحص مياه، أرقام افتراضية</h3>
+        <dl>
+          <dt>الموقع</dt><dd>فيلا 300 م²، الأحساء</dd>
+          <dt>إغلاق المستهلكين</dt><dd>العداد يتحرك: تسرب مؤكد</dd>
+          <dt>نقاط الهدر</dt><dd class="num">2</dd>
+          <dt>التوفير الشهري</dt><dd class="num">135 ريال (30 م³ × 4.5 ريال)</dd>
+        </dl>
+        <div class="pt"><div>سيفون الحمام الرئيسي<small>تغيير عوامة الخزان</small></div><span class="sev hi">عالية</span></div>
+        <div class="pt"><div>عوامة الخزان العلوي<small>ضبط أو استبدال العوامة</small></div><span class="sev">متوسطة</span></div>
+        <p class="note">الأرقام في هذا النموذج للتوضيح فقط، ولا تعود لعميل حقيقي.</p>
+      </div>
+    </section>
 
-  <section id="pay">
-    <div class="sec-head">
-      <h2>طرق الدفع</h2>
-      <p>تدفع بعد انتهاء الفحص، ونسلمك التقرير فور تأكيد الدفع. نرسل لك إيصالاً بالمبلغ المدفوع.</p>
-    </div>
-    <div class="two" style="margin-top:0">
-      <article class="card">
-        <h3>تحويل بنكي</h3>
-        <p>بعد تأكيد الموعد نرسل لك بيانات الحساب على الواتساب. حوّل المبلغ بعد الفحص وأرسل صورة الإيصال، ويصلك التقرير بعد التأكد من التحويل.</p>
-      </article>
-      <article class="card">
-        <h3>نقداً بعد الفحص</h3>
-        <p>تقدر تدفع نقداً بعد انتهاء الفحص مباشرة وقبل تسليم التقرير.</p>
-      </article>
-      <article class="card" id="payOnline" hidden style="grid-column:1/-1">
-        <h3>دفع إلكتروني</h3>
-        <p>ادفع بمدى أو البطاقة أو Apple Pay عبر رابط دفع آمن.</p>
-        <a class="btn" id="payLink" href="#" target="_blank" rel="noopener" style="margin-top:14px">ادفع إلكترونياً</a>
-      </article>
-    </div>
-    <p class="note">لا نطلب منك رقم البطاقة أو الرقم السري أو رمز التحقق على الواتساب أو الاتصال أبداً. الدفع يتم فقط بالتحويل البنكي أو بالنقد أو برابط الدفع الإلكتروني الظاهر في هذا الموقع.</p>
-  </section>
+    <section id="pay">
+      <div class="sec-head">
+        <h2>طرق الدفع</h2>
+        <p>تدفع بعد انتهاء الفحص، ونسلمك التقرير فور تأكيد الدفع مع إيصال بالمبلغ.</p>
+      </div>
+      <div class="stack" style="margin-top:0">
+        <article class="card">
+          <h3>تحويل بنكي</h3>
+          <p>بعد تأكيد الموعد نرسل لك بيانات الحساب على الواتساب. حوّل بعد الفحص وأرسل صورة الإيصال، ويصلك التقرير بعد التأكد من التحويل.</p>
+        </article>
+        <article class="card">
+          <h3>نقداً بعد الفحص</h3>
+          <p>تقدر تدفع نقداً بعد انتهاء الفحص مباشرة وقبل تسليم التقرير.</p>
+        </article>
+        <article class="card" id="payOnline" hidden>
+          <h3>دفع إلكتروني</h3>
+          <p>ادفع بمدى أو البطاقة أو Apple Pay عبر رابط دفع آمن.</p>
+          <a class="btn block" id="payLink" href="#" target="_blank" rel="noopener" style="margin-top:12px">ادفع إلكترونياً</a>
+        </article>
+      </div>
+      <p class="note">لا نطلب منك رقم البطاقة أو الرقم السري أو رمز التحقق على الواتساب أو الاتصال أبداً. الدفع يتم فقط بالتحويل البنكي أو بالنقد أو برابط الدفع الإلكتروني الظاهر في هذا الموقع.</p>
+    </section>
 
-  <section id="faq">
-    <div class="sec-head"><h2>أسئلة شائعة</h2></div>
-    <details><summary>هل تفتحون عدادي أو تغيّرون قراءته؟</summary><p>لا. العداد ملك شركة المياه، فنقرأه ونصوّره فقط ولا نلمس أختامه ولا نغيّر موضعه. إذا شككنا بخلل في العداد نوجهك لرفع بلاغ للشركة عبر قنواتها الرسمية.</p></details>
-    <details><summary>هل أنتم تابعون لشركة المياه الوطنية؟</summary><p>لا. «ميزان للمياه» خدمة فنية مستقلة، والتقرير الصادر عنا استشاري ولا يمثل الشركة ولا يغني عن قنواتها الرسمية.</p></details>
-    <details><summary>كم يستغرق الفحص؟</summary><p>من ساعة إلى أربع ساعات للبيوت حسب المساحة. المزارع من ثلاث ساعات إلى يوم أو يومين للمساحات الكبيرة.</p></details>
-    <details><summary>هل التوفير مضمون؟</summary><p>لا. نكتب لك تقديراً مبنياً على ما شاهدناه وقت الفحص، وبعد الإصلاح نراجع فاتورتك التالية معك.</p></details>
-    <details><summary>هل تصلحون التسرب؟</summary><p>ننسق لك مع سباك موثوق في الأحساء أو بقيق، وسعر العمل والمواد يكون منفصلاً وواضحاً قبل البدء. وإذا في عمولة تنسيق نذكرها لك.</p></details>
-    <details><summary>وش أجهز قبل الزيارة؟</summary><p>صورة آخر 6 فواتير وصورة العداد، ولا تستخدم الماء ولا تشغّل الغسالة والمضخة قبل وصولنا بنحو ساعة. يفضل يكون صاحب الموقع أو من ينوب عنه حاضراً.</p></details>
-    <details><summary>أي مناطق تغطون؟</summary><p>الأحساء وبقيق. خارجها بإضافة 5 ريال للكيلو بعد 40 كم.</p></details>
-  </section>
+    <section id="faq">
+      <div class="sec-head"><h2>أسئلة شائعة</h2></div>
+      <details><summary>هل تفتحون عدادي أو تغيّرون قراءته؟</summary><p>لا. العداد ملك شركة المياه، فنقرأه ونصوّره فقط ولا نلمس أختامه ولا نغيّر موضعه. إذا شككنا بخلل في العداد نوجهك لرفع بلاغ للشركة عبر قنواتها الرسمية.</p></details>
+      <details><summary>هل أنتم تابعون لشركة المياه الوطنية؟</summary><p>لا. «ميزان للمياه» خدمة فنية مستقلة، والتقرير الصادر عنا استشاري ولا يمثل الشركة ولا يغني عن قنواتها الرسمية.</p></details>
+      <details><summary>كم يستغرق الفحص؟</summary><p>من ساعة إلى أربع ساعات للبيوت حسب المساحة. المزارع من ثلاث ساعات إلى يوم أو يومين للمساحات الكبيرة.</p></details>
+      <details><summary>هل التوفير مضمون؟</summary><p>لا. نكتب لك تقديراً مبنياً على ما شاهدناه وقت الفحص، وبعد الإصلاح نراجع فاتورتك التالية معك.</p></details>
+      <details><summary>هل تصلحون التسرب؟</summary><p>ننسق لك مع سباك موثوق في الأحساء أو بقيق، وسعر العمل والمواد يكون منفصلاً وواضحاً قبل البدء. وإذا في عمولة تنسيق نذكرها لك.</p></details>
+      <details><summary>وش أجهز قبل الزيارة؟</summary><p>صورة آخر 6 فواتير وصورة العداد، ولا تستخدم الماء ولا تشغّل الغسالة والمضخة قبل وصولنا بنحو ساعة. يفضل يكون صاحب الموقع أو من ينوب عنه حاضراً.</p></details>
+      <details><summary>أي مناطق تغطون؟</summary><p>الأحساء وبقيق. خارجها بإضافة 5 ريال للكيلو بعد 40 كم.</p></details>
+    </section>
 
-  <section id="contact">
-    <div class="sec-head">
-      <h2>احجز فحصك</h2>
-      <p>عبّي البيانات وننسخ لك رسالة جاهزة ترسلها على الواتساب، ونرد عليك لتأكيد الموعد.</p>
-    </div>
-    <div class="contact">
-      <div class="card">
-        <h3>التواصل</h3>
-        <p style="margin-top:8px">واتساب</p>
-        <div class="phone num" id="phone">0536199201</div>
-        <p style="margin-top:14px">المناطق: الأحساء وبقيق</p>
-        <p>الزيارات: بعد العصر وفي نهاية الأسبوع</p>
-        <p class="note">بعد تعبئة النموذج يظهر زر ينقلك للواتساب والرسالة جاهزة، وأنت من يضغط إرسال.</p>
+    <section id="contact">
+      <div class="sec-head">
+        <h2>احجز فحصك</h2>
+        <p>عبّي الاسم والمنطقة واضغط زر واحد، ينفتح الواتساب والرسالة جاهزة.</p>
       </div>
       <form class="card" id="bookForm" novalidate>
         <div class="field"><label for="f-name">الاسم</label><input type="text" id="f-name" autocomplete="name" placeholder="مثال: أبو سعد"></div>
-        <div class="field"><label for="f-city">المنطقة</label>
-          <select id="f-city"><option>الأحساء</option><option>بقيق</option><option>أخرى</option></select></div>
-        <div class="field" id="subWrap"><label for="f-sub">الجهة</label><select id="f-sub"></select></div>
-        <div class="field"><label for="f-type">نوع الموقع</label>
-          <select id="f-type"><option>بيت أو فيلا</option><option>مزرعة</option><option>استراحة</option><option>مبنى سكني أو تجاري</option></select></div>
-        <div class="field"><label for="f-size">المساحة التقريبية (م²)</label><input type="number" id="f-size" min="0" inputmode="numeric" placeholder="مثال: 350"></div>
-        <div class="field"><label for="f-pay">طريقة الدفع المفضلة</label>
-          <select id="f-pay"><option>تحويل بنكي</option><option>نقداً بعد الفحص</option></select></div>
-        <div class="field"><label for="f-note">وش المشكلة؟</label><textarea id="f-note" placeholder="مثال: الفاتورة ارتفعت من شهرين، المضخة تشتغل كثير"></textarea></div>
-        <button class="btn" type="submit">جهّز الرسالة</button>
+        <div class="row2">
+          <div class="field"><label for="f-city">المنطقة</label>
+            <select id="f-city"><option>الأحساء</option><option>بقيق</option><option>أخرى</option></select></div>
+          <div class="field" id="subWrap"><label for="f-sub">الجهة</label><select id="f-sub"></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-type">نوع الموقع</label>
+            <select id="f-type"><option>بيت أو فيلا</option><option>مزرعة</option><option>استراحة</option><option>مبنى سكني أو تجاري</option></select></div>
+          <div class="field"><label for="f-size">المساحة (م²)</label><input type="number" id="f-size" min="0" inputmode="numeric" placeholder="اختياري"></div>
+        </div>
+        <div class="field"><label for="f-note">وش المشكلة؟ (اختياري)</label><textarea id="f-note" placeholder="مثال: الفاتورة ارتفعت من شهرين، المضخة تشتغل كثير"></textarea></div>
+        <button class="btn wa block" type="submit">أرسل الطلب عبر واتساب</button>
         <div class="out" id="out">
-          <label for="msg" style="font-weight:600">رسالتك الجاهزة</label>
-          <textarea id="msg" readonly></textarea>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a class="btn" id="wa" href="https://wa.me/966536199201" target="_blank" rel="noopener">الانتقال إلى واتساب</a><button class="btn ghost" type="button" id="copy">انسخ الرسالة</button></div>
+          <p class="note" style="margin-top:0">إذا ما انفتح الواتساب، اضغط الزر أدناه أو انسخ الرسالة وأرسلها على 0536199201.</p>
+          <textarea id="msg" readonly aria-label="رسالتك الجاهزة" style="margin-top:8px"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a class="btn wa" id="wa" href="https://wa.me/966536199201" target="_blank" rel="noopener">افتح الواتساب</a><button class="btn ghost" type="button" id="copy">انسخ الرسالة</button></div>
           <div class="toast" id="toast" role="status"></div>
         </div>
+        <p class="note">الزيارات بعد العصر وفي نهاية الأسبوع. الاتصال المباشر: <span class="phone num" id="phone" style="font-size:1rem"><a href="tel:0536199201">0536199201</a></span></p>
       </form>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>
@@ -479,11 +428,19 @@ footer p+p{margin-top:8px}
     <p>خدمة فنية استشارية مستقلة، غير تابعة لشركة المياه الوطنية ولا تمثلها. أي مشكلة في العداد أو الاشتراك أو الفاتورة تُرفع للشركة عبر قنواتها الرسمية.</p>
   </div>
 </footer>
+
+<nav class="tabbar" aria-label="التنقل الرئيسي">
+  <a href="#top" data-sec="top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>الرئيسية</a>
+  <a href="#prices" data-sec="prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.500" cy="8.500" r="1"/></svg>الأسعار</a>
+  <a href="#calc" data-sec="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>الحاسبة</a>
+  <a href="#contact" data-sec="contact" class="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>احجز</a>
+</nav>
 </div>
 
 <script>
 (function(){
   var fmt=function(n){return Number(n).toLocaleString('en-US')};
+  var $=function(id){return document.getElementById(id)};
   var HOUSE=[
     {max:200,label:'حتى 200 م² (شقة أو بيت صغير)',time:'ساعة إلى ساعة ونصف',b:250,e:350},
     {max:400,label:'من 200 إلى 400 م² (فيلا عادية)',time:'ساعتان',b:400,e:520},
@@ -498,23 +455,17 @@ footer p+p{margin-top:8px}
   ];
   var DATA={house:HOUSE,farm:FARM};
 
-  /* ticks on the dial */
-  var g=document.getElementById('ticks');
-  if(g){var s='';for(var i=0;i<40;i++){var a=i*9*Math.PI/180,big=i%5===0,r1=big?118:124,r2=130;
-    s+='<line x1="'+(160+r1*Math.sin(a)).toFixed(1)+'" y1="'+(160-r1*Math.cos(a)).toFixed(1)+'" x2="'+(160+r2*Math.sin(a)).toFixed(1)+'" y2="'+(160-r2*Math.cos(a)).toFixed(1)+'" stroke-width="'+(big?3:1.5)+'"/>';}
-    g.innerHTML=s;}
-
-  /* price table */
+  /* price cards */
   var kind='house';
-  var tb=document.getElementById('ptable');
   function renderTable(){
-    var rows=DATA[kind],h='';
-    rows.forEach(function(r){
-      h+='<tr><td>'+r.label+'</td><td>'+r.time+'</td><td class="price num">'+fmt(r.b)+(r.from?' وأكثر':'')+'</td><td class="price num">'+(r.e==null?'بعرض سعر':fmt(r.e)+(r.from?' وأكثر':''))+'</td></tr>';
+    var h='';
+    DATA[kind].forEach(function(r){
+      h+='<div class="tier"><div class="t">'+r.label+'</div><small>الوقت التقريبي: '+r.time+'</small>'+
+        '<div class="pp"><div>أساسية<b class="num">'+fmt(r.b)+(r.from?' وأكثر':'')+'</b></div>'+
+        '<div>موسّعة<b class="num">'+(r.e==null?'بعرض سعر':fmt(r.e)+(r.from?' وأكثر':''))+'</b></div></div></div>';
     });
-    tb.innerHTML=h;
-    document.getElementById('th-area').textContent=kind==='house'?'مساحة البناء':'مساحة الأرض';
-    document.getElementById('panel').setAttribute('aria-labelledby','tab-'+kind);
+    $('panel').innerHTML=h;
+    $('panel').setAttribute('aria-labelledby','tab-'+kind);
   }
   document.querySelectorAll('.tabs button').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -526,7 +477,7 @@ footer p+p{margin-top:8px}
   renderTable();
 
   /* calculator */
-  var $=function(id){return document.getElementById(id)};
+  var quote='';
   function val(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
   function calc(){
     var k=val('kind'),pkg=val('pkg'),area=Math.max(0,parseFloat($('area').value)||0);
@@ -542,45 +493,53 @@ footer p+p{margin-top:8px}
     if($('a-tank').checked){lines.push(['فحص الخزانات',100]);total+=100}
     if($('a-pump').checked){lines.push(['فحص المضخة والضغط',150]);total+=150}
     if($('a-urgent').checked){lines.push(['زيارة مستعجلة',100]);total+=100}
-    $('total').textContent=(open||custom?'من ':'')+fmt(total)+' ريال';
+    var shown=(open||custom?'من ':'')+fmt(total)+' ريال';
+    $('total').textContent=shown;
     $('lines').innerHTML=lines.map(function(l){return '<li><span>'+l[0]+'</span><span class="num">'+fmt(l[1])+'</span></li>'}).join('');
     var note=[];
     if(open)note.push('المساحة كبيرة، فالسعر النهائي بعد المعاينة.');
     if(custom)note.push('الباقة الموسّعة لهذه المساحة بعرض سعر، والرقم أعلاه للباقة الأساسية.');
-    if(annual)note.push('السنوية: 1.6 أضعاف سعر الفحص الأساسي أو الموسّع، والإضافات تُحسب على الزيارة الأولى.');
+    if(annual)note.push('السنوية: 1.6 أضعاف سعر الفحص، والإضافات تُحسب على الزيارة الأولى.');
     note.push('تقدير أولي ولا يشمل الإصلاح أو المواد.');
     $('calcNote').textContent=note.join(' ');
+    quote={kind:k,area:area,text:'السعر التقريبي من الحاسبة: '+shown+' ('+lines.map(function(l){return l[0]}).join('، ')+')'};
   }
   ['change','input'].forEach(function(ev){$('calcForm').addEventListener(ev,calc)});
   calc();
 
+  /* carry the calculator choice into the booking form */
+  $('bookFromCalc').addEventListener('click',function(){
+    if(!quote)return;
+    $('f-type').value=quote.kind==='house'?'بيت أو فيلا':'مزرعة';
+    if(quote.area)$('f-size').value=quote.area;
+    var n=$('f-note'),base=n.value.replace(/\n?السعر التقريبي من الحاسبة:.*$/,'').trim();
+    n.value=(base?base+'\n':'')+quote.text;
+  });
+
   /* online payment link: paste the gateway's payment link below to switch the card on */
   var PAY_LINK='';
-  if(PAY_LINK){
-    $('payLink').href=PAY_LINK;$('payOnline').hidden=false;
-    var o=document.createElement('option');o.textContent='دفع إلكتروني';$('f-pay').appendChild(o);
-  }
+  if(PAY_LINK){$('payLink').href=PAY_LINK;$('payOnline').hidden=false}
 
   /* sub-areas */
   var SUB={'الأحساء':['الهفوف','المبرز','القرى'],'بقيق':['الهجر','بقيق']};
   function subs(){var l=SUB[$('f-city').value];$('subWrap').hidden=!l;$('f-sub').innerHTML=l?l.map(function(x){return '<option>'+x+'</option>'}).join(''):''}
   $('f-city').addEventListener('change',subs);subs();
 
-  /* booking message */
+  /* booking: one tap opens WhatsApp with the message ready */
   $('bookForm').addEventListener('submit',function(e){
     e.preventDefault();
     var name=$('f-name').value.trim();
-    if(!name){$('f-name').focus();$('f-name').style.borderColor='var(--accent)';return}
+    if(!name){$('f-name').focus();$('f-name').style.borderColor='var(--danger)';return}
     $('f-name').style.borderColor='';
     var size=$('f-size').value.trim(),note=$('f-note').value.trim();
     var m='السلام عليكم، أنا '+name+'.\nأبي أحجز فحص مياه من «ميزان للمياه».\n'+
       'المنطقة: '+$('f-city').value+(!$('subWrap').hidden&&$('f-sub').value?' - '+$('f-sub').value:'')+'\nنوع الموقع: '+$('f-type').value+
       (size?'\nالمساحة التقريبية: '+size+' م²':'')+
-      (note?'\nالمشكلة: '+note:'')+
-      '\nطريقة الدفع المفضلة: '+$('f-pay').value+'\nأرفقت لكم صورة آخر الفواتير وصورة العداد.';
-    $('msg').value=m;$('out').classList.add('on');$('toast').textContent='';
-    $('wa').href='https://wa.me/966536199201?text='+encodeURIComponent(m);
-    $('wa').focus();
+      (note?'\nالملاحظات: '+note:'')+
+      '\nأرفقت لكم صورة آخر الفواتير وصورة العداد.';
+    var url='https://wa.me/966536199201?text='+encodeURIComponent(m);
+    $('msg').value=m;$('wa').href=url;$('out').classList.add('on');$('toast').textContent='';
+    window.location.href=url;
   });
   $('copy').addEventListener('click',function(){
     var t=$('msg').value,done=function(){$('toast').textContent='تم النسخ. الصقها في الواتساب.'};
@@ -589,8 +548,15 @@ footer p+p{margin-top:8px}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
     }catch(err){fallback()}
   });
+
+  /* highlight the tab bar item for the section on screen */
+  var links={};document.querySelectorAll('.tabbar a').forEach(function(a){links[a.dataset.sec]=a});
+  function mark(id){Object.keys(links).forEach(function(k){if(k!=='contact')links[k].classList.toggle('on',k===id)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)mark(en.target.id==='heroSec'?'top':en.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+    ['heroSec','prices','calc'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+  }
 })();
 </script>
-
 </body>
 </html>
