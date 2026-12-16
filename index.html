@@ -5,8 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="ميزان للمياه: فحص وتدقيق المياه للبيوت والمزارع في الأحساء وبقيق.">
 <meta name="theme-color" content="#0A5CA8">
+<link rel="canonical" href="https://mizanhasa.com/">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="ميزان للمياه">
+<meta property="og:title" content="ميزان للمياه | نكشف الهدر ونوفّر لك الماء">
+<meta property="og:description" content="فحص وتدقيق المياه للبيوت والمزارع في الأحساء وبقيق، وتقرير مكتوب بالريال كم توفر.">
+<meta property="og:url" content="https://mizanhasa.com/">
+<meta property="og:image" content="https://mizanhasa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ميزان للمياه | نكشف الهدر ونوفّر لك الماء">
+<meta name="twitter:description" content="فحص وتدقيق المياه للبيوت والمزارع في الأحساء وبقيق.">
+<meta name="twitter:image" content="https://mizanhasa.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"ميزان للمياه","alternateName":"Mizan Water","description":"فحص وتدقيق المياه وكشف التسربات للبيوت والفلل والمزارع في الأحساء وبقيق، مع تقرير مكتوب بالتوفير المتوقع.","url":"https://mizanhasa.com/","logo":"https://mizanhasa.com/logo.png","image":"https://mizanhasa.com/og-image.png","telephone":"+966536199201","priceRange":"SAR 250 - 2500","availableLanguage":"ar","areaServed":[{"@type":"City","name":"الهفوف"},{"@type":"City","name":"المبرز"},{"@type":"AdministrativeArea","name":"الأحساء"},{"@type":"City","name":"بقيق"},{"@type":"City","name":"الهجر"}],"knowsAbout":["كشف تسربات المياه","تدقيق استهلاك المياه","فحص شبكات الري"]}
+</script>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>ميزان للمياه</title>
+<title>ميزان للمياه | فحص وكشف تسربات المياه في الأحساء وبقيق</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
 /* App-style layout: blue header, large rounded cards, quick-action tiles, bottom tab bar. */
@@ -162,6 +181,10 @@ details p{padding-bottom:14px;color:var(--muted)}
 footer{padding-block:28px 12px;color:var(--muted);font-size:.88rem}
 footer p+p{margin-top:8px}
 
+.bank{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.95rem}
+.bank dt{color:var(--muted)}.bank dd{margin:0;font-weight:600}
+.bank .iban{direction:ltr;text-align:start;font-family:var(--font-display);letter-spacing:.04em;word-break:break-all}
+#socials a{margin-inline-end:14px;font-weight:600}
 /* bottom tab bar */
 .tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(15,42,67,.08)}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:600;padding:6px 4px;border-radius:12px;min-height:54px;justify-content:center}
@@ -178,10 +201,18 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 <div id="app" dir="rtl" lang="ar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bal" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M100 94V158M80 158H120" stroke-width="7"/>
+ <path d="M66 100H134" stroke-width="7"/>
+ <circle cx="100" cy="92" r="7" fill="currentColor" stroke="none"/>
+ <path d="M66 100 52 126M66 100 80 126M134 100 120 126M134 100 148 126" stroke-width="4"/>
+ <path d="M50 126H82A16 16 0 0 1 50 126ZM118 126H150A16 16 0 0 1 118 126Z" fill="currentColor" stroke-width="3"/>
+</g></defs></svg>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="ميزان للمياه">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 9c4 5.5 6.5 8.6 6.5 12a6.5 6.5 0 0 1-13 0c0-3.4 2.5-6.5 6.5-12z" fill="#fff"/><path d="M20 20l6-5" stroke="#0B7F92" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 12C100 12 38 80 38 130a62 62 0 0 0 124 0C162 80 100 12 100 12Z" fill="#fff"/><g color="#0A5CA8" stroke="#0A5CA8"><use href="#bal"/></g></svg>
       ميزان للمياه
     </a>
     <a class="callbtn" href="tel:0536199201" aria-label="اتصل بنا">
@@ -366,15 +397,27 @@ footer p+p{margin-top:8px}
         <article class="card">
           <h3>تحويل بنكي</h3>
           <p>بعد تأكيد الموعد نرسل لك بيانات الحساب على الواتساب. حوّل بعد الفحص وأرسل صورة الإيصال، ويصلك التقرير بعد التأكد من التحويل.</p>
+          <div id="bankBox" hidden style="margin-top:12px">
+            <dl class="bank">
+              <dt>اسم الحساب</dt><dd id="bkName"></dd>
+              <dt>البنك</dt><dd id="bkBank"></dd>
+              <dt>الآيبان</dt><dd class="iban" id="bkIban"></dd>
+            </dl>
+            <button class="btn ghost block" type="button" id="copyIban" style="margin-top:10px">انسخ الآيبان</button>
+            <div class="toast" id="ibanToast" role="status"></div>
+          </div>
         </article>
         <article class="card">
           <h3>نقداً بعد الفحص</h3>
           <p>تقدر تدفع نقداً بعد انتهاء الفحص مباشرة وقبل تسليم التقرير.</p>
         </article>
-        <article class="card" id="payOnline" hidden>
+        <article class="card" id="payOnline">
           <h3>دفع إلكتروني</h3>
-          <p>ادفع بمدى أو البطاقة أو Apple Pay عبر رابط دفع آمن.</p>
-          <a class="btn block" id="payLink" href="#" target="_blank" rel="noopener" style="margin-top:12px">ادفع إلكترونياً</a>
+          <p id="paySoon">قريباً: الدفع بمدى أو البطاقة أو Apple Pay عبر رابط دفع آمن. حالياً الدفع بالتحويل البنكي أو نقداً.</p>
+          <div id="payLinkBox" hidden>
+            <p>ادفع بمدى أو البطاقة أو Apple Pay عبر رابط دفع آمن.</p>
+            <a class="btn block" id="payLink" href="#" target="_blank" rel="noopener" style="margin-top:12px">ادفع إلكترونياً</a>
+          </div>
         </article>
       </div>
       <p class="note">لا نطلب منك رقم البطاقة أو الرقم السري أو رمز التحقق على الواتساب أو الاتصال أبداً. الدفع يتم فقط بالتحويل البنكي أو بالنقد أو برابط الدفع الإلكتروني الظاهر في هذا الموقع.</p>
@@ -389,6 +432,14 @@ footer p+p{margin-top:8px}
       <details><summary>هل تصلحون التسرب؟</summary><p>ننسق لك مع سباك موثوق في الأحساء أو بقيق، وسعر العمل والمواد يكون منفصلاً وواضحاً قبل البدء. وإذا في عمولة تنسيق نذكرها لك.</p></details>
       <details><summary>وش أجهز قبل الزيارة؟</summary><p>صورة آخر 6 فواتير وصورة العداد، ولا تستخدم الماء ولا تشغّل الغسالة والمضخة قبل وصولنا بنحو ساعة. يفضل يكون صاحب الموقع أو من ينوب عنه حاضراً.</p></details>
       <details><summary>أي مناطق تغطون؟</summary><p>الأحساء وبقيق. خارجها بإضافة 5 ريال للكيلو بعد 40 كم.</p></details>
+    </section>
+
+    <section id="terms">
+      <div class="sec-head"><h2>الشروط والسياسات</h2></div>
+      <details><summary>الحجز والإلغاء</summary><p>يتم تأكيد الموعد عبر الواتساب. يمكنك إلغاء الحجز أو تغيير موعده قبل الزيارة بـ 12 ساعة على الأقل دون أي رسوم. عند الإلغاء المتأخر أو عدم التواجد في الموعد قد تُضاف رسوم التنقل، ونخبرك بها مسبقاً.</p></details>
+      <details><summary>الأسعار</summary><p>السعر في الحاسبة تقدير أولي حسب المساحة والباقة. نؤكد السعر النهائي معك عبر الواتساب قبل الزيارة، ولا يتغير بعد الاتفاق إلا بموافقتك. الأسعار بالريال السعودي، وتخضع لضريبة القيمة المضافة عند انطباقها.</p></details>
+      <details><summary>التقرير والمسؤولية</summary><p>التقرير استشاري ومبني على ما شوهد وقت الفحص، وتقدير التوفير ليس ضماناً. لا نغيّر في العداد ولا نلمس أختامه، ولا يشمل السعر الإصلاح أو المواد.</p></details>
+      <details><summary>الخصوصية</summary><p>نستخدم البيانات والصور التي ترسلها (الاسم، الموقع، الفواتير، صورة العداد) فقط لترتيب الزيارة وإعداد التقرير، ولا نشاركها مع أي جهة. هذا الموقع لا يخزّن بياناتك، ونموذج الحجز يجهّز رسالة واتساب ترسلها أنت. يمكنك طلب حذف بياناتك في أي وقت عبر الواتساب.</p></details>
     </section>
 
     <section id="contact">
@@ -426,6 +477,9 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <p><b>ميزان للمياه</b> · فحص وتدقيق المياه للبيوت والمزارع في الأحساء وبقيق.</p>
     <p>خدمة فنية استشارية مستقلة، غير تابعة لشركة المياه الوطنية ولا تمثلها. أي مشكلة في العداد أو الاشتراك أو الفاتورة تُرفع للشركة عبر قنواتها الرسمية.</p>
+    <p id="flRow" hidden>وثيقة العمل الحر رقم <span class="num" id="flNo"></span></p>
+    <p id="socials" hidden></p>
+    <p><a href="#terms">الشروط والسياسات</a> · <a href="tel:0536199201">0536199201</a> · mizanhasa.com</p>
   </div>
 </footer>
 
@@ -439,6 +493,19 @@ footer p+p{margin-top:8px}
 
 <script>
 (function(){
+  /* ===== إعدادات الموقع: عبّئ القيم هنا بين علامتي التنصيص ثم ارفع الملف ===== */
+  var CFG={
+    PAY_LINK:'',        /* رابط الدفع من بوابة الدفع (يبدأ بـ https://) */
+    ACCOUNT_NAME:'',    /* اسم صاحب الحساب البنكي */
+    BANK_NAME:'',       /* اسم البنك */
+    IBAN:'',            /* الآيبان (SA...) */
+    FREELANCE_NO:'',    /* رقم وثيقة العمل الحر بعد صدورها */
+    INSTAGRAM:'',       /* رابط الحساب https://instagram.com/... */
+    TIKTOK:'',          /* رابط تيك توك */
+    X:'',               /* رابط X */
+    SNAPCHAT:''         /* رابط سناب */
+  };
+  /* ======================================================================== */
   var fmt=function(n){return Number(n).toLocaleString('en-US')};
   var $=function(id){return document.getElementById(id)};
   var HOUSE=[
@@ -517,8 +584,22 @@ footer p+p{margin-top:8px}
   });
 
   /* online payment link: paste the gateway's payment link below to switch the card on */
-  var PAY_LINK='';
-  if(PAY_LINK){$('payLink').href=PAY_LINK;$('payOnline').hidden=false}
+  function isUrl(u){return /^https:\/\//i.test(u||'')}
+  if(isUrl(CFG.PAY_LINK)){$('payLink').href=CFG.PAY_LINK;$('payLinkBox').hidden=false;$('paySoon').hidden=true}
+  if(CFG.IBAN){
+    $('bkName').textContent=CFG.ACCOUNT_NAME;$('bkBank').textContent=CFG.BANK_NAME;$('bkIban').textContent=CFG.IBAN;
+    $('bankBox').hidden=false;
+    $('copyIban').addEventListener('click',function(){
+      var t=CFG.IBAN,done=function(){$('ibanToast').textContent='تم نسخ الآيبان.'},fb=function(){$('ibanToast').textContent='انسخ الآيبان يدوياً من الأعلى.'};
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}}catch(e){fb()}
+    });
+  }
+  if(CFG.FREELANCE_NO){$('flNo').textContent=CFG.FREELANCE_NO;$('flRow').hidden=false}
+  (function(){
+    var list=[['إنستقرام',CFG.INSTAGRAM],['تيك توك',CFG.TIKTOK],['X',CFG.X],['سناب',CFG.SNAPCHAT]],box=$('socials'),n=0;
+    list.forEach(function(it){if(isUrl(it[1])){var a=document.createElement('a');a.href=it[1];a.target='_blank';a.rel='noopener';a.textContent=it[0];box.appendChild(a);n++}});
+    if(n)box.hidden=false;
+  })();
 
   /* sub-areas */
   var SUB={'الأحساء':['الهفوف','المبرز','القرى'],'بقيق':['الهجر','بقيق']};
